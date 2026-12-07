@@ -168,12 +168,16 @@
     if (v > 0 && music.paused && gate.classList.contains('open')) music.play().catch(function () {});
     volIcon();
   });
-  muteBtn.addEventListener('click', function () {
-    if (music.muted || music.volume === 0) {
-      music.muted = false; if (music.volume === 0) { music.volume = 0.5; }
-      volR.value = Math.round(music.volume * 100);
-    } else { music.muted = true; volR.value = 0; }
-    volIcon();
+  // Klick auf das Symbol öffnet bzw. schließt das Regler-Popup (Regler auf 0 = stumm)
+  var volBox = document.getElementById('vol');
+  muteBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = volBox.classList.toggle('open');
+    muteBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  document.addEventListener('click', function (e) {
+    if (!volBox.contains(e.target)) { volBox.classList.remove('open'); muteBtn.setAttribute('aria-expanded', 'false'); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') volBox.classList.remove('open'); });
   document.body.style.overflow = 'hidden';
 })();
