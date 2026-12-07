@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viinz – Hustle Mode. Lyfe is Glizzy.</title>
+<meta name="description" content="Viinz: eine düstere, animierte Seite im Twizzy-Look mit Lean, Chrome-Blackletter und Neonblau. Hustle Mode. Lyfe is Glizzy.">
+<link rel="canonical" href="https://viinz.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Viinz – Hustle Mode. Lyfe is Glizzy.">
+<meta property="og:description" content="Düster, animiert, neonblau. Betritt die Seite von Viinz.">
+<meta property="og:url" content="https://viinz.xyz/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#02020f">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="yeat.css">
+</head>
+<body class="yeat">
+<div class="gate" id="gate">
+  <svg class="gate-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#bcc8ff"/><stop offset=".5" stop-color="#4a5fe0"/><stop offset=".53" stop-color="#0a0a40"/><stop offset=".75" stop-color="#5a75ff"/><stop offset="1" stop-color="#e8ecff"/></linearGradient><filter id="lg" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="2" y="2" width="60" height="60" rx="12" fill="#02020f" stroke="#0000ff" stroke-width="2.5"/><g filter="url(#lg)"><path d="M11 13 L27 13 L27 17 L24 19 L33 43 L42 19 L39 17 L39 13 L53 13 L53 17 L49 19 L36 54 L29 54 L14 19 L11 17 Z" fill="url(#lc)"/></g></svg>
+  <pre class="boot" id="boot" aria-live="polite"></pre>
+  <button class="gate-btn" id="gate-btn" type="button">Betreten</button>
+  <p class="gate-note">Mit Ton. Kopfhörer empfohlen.</p>
+</div>
+<canvas id="cursor-fx" aria-hidden="true"></canvas>
+<audio id="music" src="32%20Minutes%20of%20Chill%20Yeat%20Songs%20%28SEAMLESS%20TRANSITIONS%29.mp3" loop preload="auto"></audio>
+<button class="mute" id="mute" type="button" aria-label="Musik an oder aus">Ton an</button>
+<div class="souls" id="souls" aria-hidden="true"></div>
+<div class="clock" id="clock" aria-hidden="true"><span id="clock-t">--:--:--</span><span id="clock-n"></span></div>
+<button class="secret-cross" id="secret-cross" type="button" aria-label="Geheimnis">†</button>
+<div class="secret" id="secret" hidden>
+  <div class="secret-in">
+    <div class="big-eye" id="big-eye" aria-hidden="true"><i></i></div>
+    <p class="s1" data-text="Du hast mich gefunden.">Du hast mich gefunden.</p>
+    <pre class="s-term" id="s-term"></pre>
+    <form class="s-form" id="s-form" autocomplete="off">
+      <label for="s-nick">Verewige dich als Auge:</label>
+      <div class="s-row"><input id="s-nick" maxlength="16" placeholder="dein Nickname" spellcheck="false"><button type="submit">Auge öffnen</button></div>
+    </form>
+    <div class="wall" id="wall" aria-label="Wand der Augen"></div>
+    <p class="s3">Hustle Mode. Lyfe is Glizzy.</p>
+    <button type="button" id="secret-close">zurück in die Dunkelheit</button>
+  </div>
+</div>
+<div class="bg" aria-hidden="true">
+  <canvas id="bg-fx"></canvas>
+  <div class="bg-glow"></div>
+  <svg class="bg-cracks" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.4" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.1"/></filter>
+    <rect width="1440" height="900" filter="url(#rough)" opacity="0.55"/>
+    <g fill="none" stroke="#000" stroke-linecap="round">
+      <path d="M0 140 L120 210 L180 190 L300 330 L270 410 L380 520" stroke-width="2.5"/>
+      <path d="M300 330 L390 310 L470 380" stroke-width="1.5"/>
+      <path d="M1440 90 L1310 180 L1330 260 L1190 380 L1220 470 L1100 640" stroke-width="2.5"/>
+      <path d="M1190 380 L1100 360 L1040 420" stroke-width="1.5"/>
+      <path d="M700 900 L730 760 L690 690 L740 590" stroke-width="2"/>
+    </g>
+    <g fill="#7a0b0b" opacity="0.8">
+      <circle cx="210" cy="640" r="26"/><circle cx="244" cy="700" r="9"/><circle cx="180" cy="720" r="5"/>
+      <circle cx="1150" cy="760" r="34"/><circle cx="1210" cy="820" r="11"/><circle cx="1100" cy="830" r="6"/>
+    </g>
+  </svg>
+  <div class="drips" id="drips"></div>
+  <div class="eyes" id="eyes"></div>
+  <svg class="grain" xmlns="http://www.w3.org/2000/svg">
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="100%" height="100%" filter="url(#g)"/>
+  </svg>
+  <div class="blackout"></div>
+  <div class="vignette"></div>
+</div>
+
+<main>
+  <section id="hero" class="hero">
+    <div class="title-wrap">
+      <h1 id="title" aria-label="Viinz" data-equal></h1>
+    </div>
+    <p class="shiver">Hustle Mode. Lyfe is Glizzy.</p>
+    <ul class="watchers" id="watchers" aria-label="Socials">
+      <li><a class="watcher" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="pair" aria-hidden="true"><span class="ball"><span class="pupil"></span></span><span class="ball"><span class="pupil"></span></span></span>
+        <span class="wname">Instagram</span>
+      </a></li>
+      <li><a class="watcher" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="pair" aria-hidden="true"><span class="ball"><span class="pupil"></span></span><span class="ball"><span class="pupil"></span></span></span>
+        <span class="wname">TikTok</span>
+      </a></li>
+      <li><a class="watcher" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="pair" aria-hidden="true"><span class="ball"><span class="pupil"></span></span><span class="ball"><span class="pupil"></span></span></span>
+        <span class="wname">YouTube</span>
+      </a></li>
+      <li><a class="watcher" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="pair" aria-hidden="true"><span class="ball"><span class="pupil"></span></span><span class="ball"><span class="pupil"></span></span></span>
+        <span class="wname">Discord</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+
+
+
+<div class="scene" id="scene" aria-hidden="true">
+  <svg class="fx-defs" width="0" height="0" focusable="false">
+    <defs>
+      <filter id="lean-goo" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
+        <feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 30 -13" result="goo"/>
+        <feGaussianBlur in="goo" stdDeviation="12" result="glowb"/>
+        <feFlood flood-color="#7a1fff" flood-opacity=".45" result="glowc"/>
+        <feComposite in="glowc" in2="glowb" operator="in" result="glow"/>
+        <feFlood flood-color="#2a0673" result="dark"/>
+        <feComposite in="dark" in2="goo" operator="in" result="body"/>
+        <feMorphology in="goo" operator="erode" radius="4" result="core"/>
+        <feGaussianBlur in="core" stdDeviation="8" result="coreb"/>
+        <feFlood flood-color="#6a20e6" result="mid"/>
+        <feComposite in="mid" in2="coreb" operator="in" result="inner"/>
+        <feComposite in="inner" in2="goo" operator="in" result="inner2"/>
+        <feMorphology in="goo" operator="erode" radius="2" result="er2"/>
+        <feComposite in="goo" in2="er2" operator="out" result="edge"/>
+        <feFlood flood-color="#c9a0ff" flood-opacity=".55" result="rimc"/>
+        <feComposite in="rimc" in2="edge" operator="in" result="rim"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="hgt"/>
+        <feSpecularLighting in="hgt" surfaceScale="9" specularConstant="1.3" specularExponent="30" lighting-color="#f5ecff" result="spec">
+          <feDistantLight azimuth="235" elevation="50"/>
+        </feSpecularLighting>
+        <feComposite in="spec" in2="goo" operator="in" result="specIn"/>
+        <feMerge><feMergeNode in="glow"/><feMergeNode in="body"/><feMergeNode in="inner2"/><feMergeNode in="rim"/><feMergeNode in="specIn"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+  <canvas id="lean-canvas"></canvas>
+  <svg id="scene-svg" width="100%" height="100%" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="foam" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#6f7284"/><stop offset=".12" stop-color="#c3c6d4"/><stop offset=".3" stop-color="#ffffff"/>
+        <stop offset=".5" stop-color="#f3f4f9"/><stop offset=".72" stop-color="#d4d6e1"/><stop offset=".9" stop-color="#9ea1b2"/><stop offset="1" stop-color="#686b7d"/>
+      </linearGradient>
+      <linearGradient id="rimgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb1c2"/></linearGradient>
+      <radialGradient id="inside" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#3b3652"/><stop offset="1" stop-color="#110d22"/></radialGradient>
+      <radialGradient id="surfgrad" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#c89bff"/><stop offset=".45" stop-color="#7a26f0"/><stop offset="1" stop-color="#36087f"/></radialGradient>
+      <pattern id="beads" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".9" fill="#000" fill-opacity=".07"/><circle cx="3.7" cy="3.6" r=".8" fill="#000" fill-opacity=".05"/></pattern>
+    </defs>
+    <g id="cup">
+      <ellipse cx="0" cy="88" rx="44" ry="5.5" fill="#8c8fa0"/>
+      <path d="M-62,-70 L62,-70 L44,88 L-44,88 Z" fill="url(#foam)"/>
+      <path d="M-62,-70 L62,-70 L44,88 L-44,88 Z" fill="url(#beads)"/>
+      <path d="M-34,-66 L-22,-66 L-17,84 L-26,84 Z" fill="#ffffff" fill-opacity=".45"/>
+      <text x="0" y="46" text-anchor="middle" font-family="UnifrakturCook, serif" font-weight="700" font-size="70" fill="#0000ff" fill-opacity=".88">V</text>
+      <ellipse cx="0" cy="-70" rx="63" ry="7" fill="none" stroke="url(#rimgrad)" stroke-width="5"/>
+      <path d="M-61,-88 L61,-88 L59.5,-70 L-59.5,-70 Z" fill="url(#foam)"/>
+      <path d="M-61,-88 L61,-88 L59.5,-70 L-59.5,-70 Z" fill="url(#beads)"/>
+      <ellipse cx="0" cy="-88" rx="63" ry="8" fill="url(#inside)" stroke="url(#rimgrad)" stroke-width="6"/>
+      <ellipse id="surf" cx="0" cy="-86" rx="55" ry="5.5" fill="url(#surfgrad)"/>
+      <ellipse cx="-14" cy="-87.5" rx="18" ry="1.6" fill="#ffffff" fill-opacity=".5" id="surfshine"/>
+    </g>
+  </svg>
+</div>
+<div class="hint" id="hint">scroll ↓</div>
+<div class="caption" id="caption">Lyfe is messy.</div>
+<div class="scroll-space"></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>TWIZZY &nbsp;✦&nbsp; LYFE &nbsp;✦&nbsp; TONKA &nbsp;✦&nbsp; VIINZ &nbsp;✦&nbsp; 2 ALIVË &nbsp;✦&nbsp; TWIZZY &nbsp;✦&nbsp; LYFE &nbsp;✦&nbsp; TONKA &nbsp;✦&nbsp; VIINZ &nbsp;✦&nbsp; 2 ALIVË &nbsp;✦&nbsp; TWIZZY &nbsp;✦&nbsp; LYFE &nbsp;✦&nbsp; TONKA &nbsp;✦&nbsp; VIINZ &nbsp;✦&nbsp; 2 ALIVË &nbsp;✦&nbsp; TWIZZY &nbsp;✦&nbsp; LYFE &nbsp;✦&nbsp; TONKA &nbsp;✦&nbsp; VIINZ &nbsp;✦&nbsp; 2 ALIVË &nbsp;✦&nbsp; </span><span>TWIZZY &nbsp;✦&nbsp; LYFE &nbsp;✦&nbsp; TONKA &nbsp;✦&nbsp; VIINZ &nbsp;✦&nbsp; 2 ALIVË &nbsp;✦&nbsp; TWIZZY &nbsp;✦&nbsp; LYFE &nbsp;✦&nbsp; TONKA &nbsp;✦&nbsp; VIINZ &nbsp;✦&nbsp; 2 ALIVË &nbsp;✦&nbsp; TWIZZY &nbsp;✦&nbsp; LYFE &nbsp;✦&nbsp; TONKA &nbsp;✦&nbsp; VIINZ &nbsp;✦&nbsp; 2 ALIVË &nbsp;✦&nbsp; TWIZZY &nbsp;✦&nbsp; LYFE &nbsp;✦&nbsp; TONKA &nbsp;✦&nbsp; VIINZ &nbsp;✦&nbsp; 2 ALIVË &nbsp;✦&nbsp; </span></div></div>
+<script src="beat-data.js"></script>
+<script src="script.js"></script>
+<script src="lean.js"></script>
+<script src="features.js"></script>
+<script src="bgfx.js"></script>
+<script src="extras.js"></script>
+</body>
+</html>

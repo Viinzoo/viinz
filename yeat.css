@@ -1,0 +1,115 @@
+/* Twizzy Edition: Chrom-Blackletter, Neon-Blau 0000ff, laute Typo, Lauftext */
+.yeat{--neon:#0000ff;--neon-soft:#4d6bff}
+.yeat .bg{background:radial-gradient(ellipse at 50% 115%,#05052e 0%,#02020f 55%,#000 100%)}
+.yeat .bg-glow{background:radial-gradient(ellipse,rgba(0,0,255,.5),transparent 65%)}
+.yeat .drip{background:linear-gradient(180deg,#00004a,#0000ff)}
+.yeat .bg-cracks g[fill="#7a0b0b"]{fill:#0000a8}
+.yeat .eye{background:var(--neon-soft)!important;box-shadow:0 0 calc(10px + 22px * var(--beat,0)) var(--neon)!important;position:relative;overflow:hidden;transform:scale(var(--near,1));transition:transform .2s}
+
+/* Titel: Chrom-Blackletter mit Neon-Glow */
+.yeat #title{font-family:'UnifrakturCook','Creepster',cursive;font-weight:700;font-size:clamp(96px,21vw,300px);line-height:.95;letter-spacing:0;text-shadow:none;color:transparent;filter:drop-shadow(0 0 calc(14px + 26px * var(--beat,0)) #0000ff) drop-shadow(0 0 calc(48px + 70px * var(--beat,0)) #0000ff)}
+.yeat #title span{padding:0 .04em .16em;margin-bottom:-.16em;background:linear-gradient(180deg,#ffffff 0%,#c7d2ff 30%,#5a6fe0 48%,#0a0a40 52%,#4d6bff 70%,#e8ecff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.yeat .shiver{font-family:'Pirata One',cursive;font-size:clamp(20px,2.6vw,30px);letter-spacing:.14em;text-transform:uppercase;color:#7d93ff;text-shadow:0 0 12px #0000ff;animation:none}
+.yeat .gate-btn{font-family:'UnifrakturCook',cursive;text-shadow:0 0 18px #0000ff,0 0 40px #0000ff;border-color:#0000ff;color:#dfe5ff}
+.yeat .gate-btn:hover,.yeat .gate-btn:focus-visible{background:#0000ff;color:#fff}
+.yeat .mute{border-color:rgba(0,0,255,.6);color:#7d93ff}
+.yeat .mute:hover,.yeat .mute:focus-visible{color:#fff;border-color:#0000ff}
+.yeat .wname{font-family:'Pirata One',cursive}
+
+/* Lauftext unten */
+.ticker{position:fixed;left:0;right:0;bottom:0;z-index:4;overflow:hidden;padding:10px 0;background:linear-gradient(0deg,rgba(0,0,40,.85),transparent);border-top:1px solid rgba(0,0,255,.5);pointer-events:none}
+.ticker-track{display:flex;width:max-content;animation:tick 28s linear infinite}
+.ticker-track span{white-space:nowrap;font-family:'UnifrakturCook',cursive;font-size:clamp(22px,3vw,36px);letter-spacing:.08em;color:transparent;-webkit-text-stroke:1px #6f86ff;text-shadow:0 0 14px rgba(0,0,255,.9)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.yeat .hero{padding-bottom:110px}
+
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+html:has(.yeat),.yeat{overflow-x:hidden}
+.yeat .wname{color:#7d93ff;text-shadow:0 0 10px #0000ff,0 0 24px #0000ff}
+
+/* Becher, der beim Scrollen umkippt */
+.scene{position:fixed;inset:0;z-index:2;pointer-events:none}
+.scene #scene-svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.scene .fx-defs{position:absolute;width:0;height:0}
+#lean-canvas{position:absolute;inset:0;width:100%;height:100%;filter:url(#lean-goo)}
+#cup{filter:drop-shadow(0 8px 18px rgba(0,0,0,.6)) drop-shadow(0 0 16px rgba(0,0,255,.75))}
+.scroll-space{height:420vh}
+.hint{position:fixed;left:0;right:0;bottom:76px;z-index:5;text-align:center;font-family:'Pirata One',cursive;font-size:22px;letter-spacing:.3em;text-transform:uppercase;color:#7d93ff;text-shadow:0 0 12px #0000ff;pointer-events:none;animation:hintbob 1.6s ease-in-out infinite}
+@keyframes hintbob{50%{transform:translateY(6px)}}
+.caption{position:fixed;right:6vw;top:30%;z-index:3;text-align:right;font-family:'UnifrakturCook',cursive;font-size:clamp(40px,6vw,92px);line-height:1;color:transparent;-webkit-text-stroke:2px #8aa0ff;text-shadow:0 0 30px #0000ff;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+
+/* Extras */
+:root{--beat:0}
+.yeat .bg-glow{animation:none;opacity:calc(.55 + .45 * var(--beat));transform:scale(calc(1 + .14 * var(--beat)))}
+.eye-pupil{position:absolute;left:50%;top:50%;width:48%;height:82%;margin:-41% 0 0 -24%;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff;transition:transform .08s}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+#cursor-fx{position:fixed;inset:0;width:100%;height:100%;z-index:9999;pointer-events:none}
+.yeat .ticker{border-top-color:rgba(0,0,255,calc(.45 + .55 * var(--beat)))}
+.gate-logo{width:96px;height:96px;filter:drop-shadow(0 0 14px #0000ff)}
+.boot{margin:0;min-height:112px;max-width:90vw;font-family:'Pirata One',cursive;font-size:clamp(18px,2.4vw,26px);line-height:1.5;letter-spacing:.1em;color:#7d93ff;text-shadow:0 0 10px #0000ff;white-space:pre}
+.gate .gate-btn,.gate .gate-note{opacity:0;pointer-events:none;transition:opacity .9s}
+.gate.ready .gate-btn,.gate.ready .gate-note{opacity:1;pointer-events:auto}
+@keyframes gateShow{to{opacity:1;pointer-events:auto}}
+.gate .gate-note{animation:gateShow 0s 8s forwards}
+.gate .gate-btn{animation:shiver .12s steps(2) infinite,gateShow 0s 8s forwards}
+
+#bg-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.yeat .mute{bottom:64px}
+/* Uhr + Besucher */
+.clock{position:fixed;top:16px;right:22px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-family:'UnifrakturCook',cursive;color:#9aa6ff;text-shadow:0 0 10px #0000ff;pointer-events:none}
+.clock #clock-t{font-size:26px;letter-spacing:.06em}
+.clock #clock-n{font-size:14px;opacity:.75}
+/* Geheimnis */
+.secret-cross{position:fixed;left:18px;bottom:78px;z-index:6;background:none;border:0;color:#6a78ff;font-size:26px;opacity:.14;cursor:pointer;font-family:'UnifrakturCook',serif;transition:opacity .3s,text-shadow .3s}
+.secret-cross:hover,.secret-cross:focus-visible{opacity:1;text-shadow:0 0 14px #0000ff,0 0 30px #0000ff;outline:none}
+.secret{position:fixed;inset:0;z-index:200;overflow-y:auto;background:radial-gradient(ellipse at 50% 30%,rgba(5,5,60,.86),rgba(0,0,0,.94) 75%);text-align:center;animation:secIn .7s both}
+.secret[hidden]{display:none}
+.secret.shake{animation:secIn .7s both,shake .5s}
+@keyframes secIn{0%{opacity:0;filter:blur(10px) invert(1)}18%{opacity:1;filter:invert(1)}22%{filter:none;opacity:.3}30%{opacity:1;filter:hue-rotate(60deg)}40%{filter:none}100%{opacity:1}}
+@keyframes shake{0%,100%{transform:none}15%{transform:translate(-14px,6px)}30%{transform:translate(12px,-8px)}45%{transform:translate(-8px,-10px)}60%{transform:translate(10px,8px)}80%{transform:translate(-4px,2px)}}
+.secret-in{padding:30px 18px 60px;max-width:900px;margin:0 auto}
+.big-eye{position:relative;width:min(70vw,360px);height:min(34vw,170px);margin:6px auto 4px;background:radial-gradient(ellipse,#e8ebff 0 45%,#7f8cff 70%,#0000a0);border-radius:50% / 55%;box-shadow:0 0 50px #0000ff,0 0 120px #0000ff;overflow:hidden;animation:eyeOpen 1.1s .5s both cubic-bezier(.2,1.4,.4,1)}
+.big-eye i{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;margin:-17% 0 0 -17%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8cff 0,#0000ff 30%,#000 62%);box-shadow:0 0 30px #0000ff inset;transition:transform .08s}
+@keyframes eyeOpen{0%{transform:scaleY(.02)}60%{transform:scaleY(1.12)}100%{transform:scaleY(1)}}
+.secret .s1{position:relative;font-family:'UnifrakturCook',cursive;font-size:clamp(40px,8vw,92px);margin:10px 0 8px;background:linear-gradient(180deg,#f2f4ff,#5964ff 60%,#0000a0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #0000ff);animation:jit 2.4s infinite steps(1)}
+@keyframes jit{0%,88%,100%{transform:none}90%{transform:translate(-6px,2px) skewX(-6deg)}92%{transform:translate(8px,-2px) skewX(5deg)}94%{transform:translate(-3px,0)}}
+.s-term{margin:0 auto 22px;min-height:84px;display:inline-block;text-align:left;font-family:'Pirata One',cursive;font-size:clamp(16px,2.4vw,22px);line-height:1.45;color:#9aa6ff;text-shadow:0 0 8px #0000ff;white-space:pre-wrap}
+.s-form label{display:block;font-family:'Pirata One',cursive;font-size:22px;color:#cdd4ff;margin-bottom:10px;text-shadow:0 0 8px #0000ff}
+.s-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.s-form input{background:rgba(0,0,40,.7);border:1px solid #0000ff;color:#fff;padding:12px 14px;font-family:'Inter',sans-serif;font-size:15px;letter-spacing:.08em;width:230px;text-align:center;box-shadow:0 0 14px rgba(0,0,255,.4)}
+.s-form input:focus{outline:none;box-shadow:0 0 22px #0000ff}
+.wall{display:flex;flex-wrap:wrap;gap:22px 26px;justify-content:center;margin:34px 0 26px;min-height:30px}
+.weye{width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;animation:wIn .8s both}
+@keyframes wIn{0%{transform:scaleY(.05);opacity:0}100%{transform:none;opacity:1}}
+.weye b{position:relative;width:62px;height:30px;border-radius:50% / 55%;background:radial-gradient(ellipse,#e8ebff 0 40%,#7f8cff 72%,#0000a0);box-shadow:0 0 14px #0000ff;overflow:hidden;animation:wblink 5s infinite}
+.weye b i{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7a8cff,#0000ff 40%,#000 75%)}
+.weye span{font-family:'UnifrakturCook',cursive;font-size:15px;color:#9aa6ff;text-shadow:0 0 8px #0000ff;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.weye.me b{box-shadow:0 0 22px #5964ff,0 0 40px #0000ff}
+@keyframes wblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.secret .s3{font-family:'UnifrakturCook',cursive;font-size:20px;color:#6a78ff;margin:0 0 26px;opacity:.7}
+.secret button{background:transparent;border:1px solid #0000ff;color:#cdd4ff;padding:12px 22px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.25em;text-transform:uppercase;cursor:pointer}
+.secret button:hover,.secret button:focus-visible{box-shadow:0 0 16px #0000ff;color:#fff;outline:none}
+@media (max-width:700px){.clock #clock-t{font-size:20px}.secret-cross{bottom:130px}}
+
+/* Titel auf den Beat */
+.yeat #title span{translate:0 calc(var(--beat,0) * var(--bj,-20px));scale:calc(1 + var(--beat,0) * .09)}
+.yeat #title span:nth-child(1){--bj:-14px}
+.yeat #title span:nth-child(2){--bj:-30px}
+.yeat #title span:nth-child(3){--bj:-18px}
+.yeat #title span:nth-child(4){--bj:-34px}
+.yeat #title span:nth-child(5){--bj:-22px}
+/* Lean als Layer zwischen Schrift und Hintergrund: Hero (Schrift, Socials) liegt über der Szene */
+.yeat .hero{position:relative;z-index:3}
+/* verewigte Augen auf der Hauptseite */
+.souls{position:fixed;inset:0;z-index:1;pointer-events:none}
+.soul{position:absolute;transform:translate(-50%,-50%)}
+.soul.pop{animation:soulPop 1s both}
+@keyframes soulPop{0%{transform:translate(-50%,-50%) scale(.1);opacity:0}60%{transform:translate(-50%,-50%) scale(1.4);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
+.soul.hid{opacity:0}
+.soul .weye{animation:none}
+.soul .weye b{width:54px;height:26px}
+.soul .weye b i{width:13px;height:13px;margin:-6px 0 0 -6px}
+.flyeye{animation:none!important;position:fixed;z-index:400;pointer-events:none;transition:left 1.1s cubic-bezier(.5,0,.2,1),top 1.1s cubic-bezier(.5,0,.2,1),transform 1.1s;transform:translate(-50%,-50%) scale(1.3)}
+@media (max-width:700px){.souls{display:none}}
