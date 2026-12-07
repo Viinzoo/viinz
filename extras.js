@@ -37,64 +37,98 @@
       if (ci >= lines[li].length) { term.textContent += '\n'; li++; ci = 0; setTimeout(step, 260); } else setTimeout(step, 28);
     })();
   }
-  var wallData = [];
-  try { wallData = JSON.parse(localStorage.getItem('viinz-eyes') || '[]'); } catch (e) { wallData = []; }
-  function placeEye() {
-    var left = Math.random() < 0.5;
-    return { x: left ? 5 + Math.random() * 21 : 74 + Math.random() * 21, y: 44 + Math.random() * 36 };
+  // ---------- Gemeinsame Augen-Wand ----------
+  // Mit window.VIINZ_API (siehe config.js) werden die Augen für alle gespeichert, sonst nur lokal.
+  var API = (window.VIINZ_API || '').replace(/\/$/, '');
+  var BAD = ['fister', 'fick', 'wichs', 'hure', 'nutte', 'schlampe', 'arsch', 'penis', 'vagina', 'porn', 'sex', 'anal', 'nazi', 'hitler', 'heil', 'neger', 'nigg', 'fag', 'schwuchtel', 'kanake', 'spast', 'mongo', 'bitch', 'fuck', 'shit', 'cunt', 'rape', 'vergewalt', 'pedo', 'kinderfick', 'dick', 'cock', 'pussy', 'whore', 'retard'];
+  function isBad(n) {
+    var map = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '@': 'a', '$': 's', '!': 'i' };
+    var s = n.toLowerCase().replace(/[01345@$!]/g, function (c) { return map[c]; }).replace(/[^a-zäöüß]/g, '');
+    return BAD.some(function (w) { return s.indexOf(w) > -1; });
   }
-  wallData = wallData.map(function (it) {
-    if (typeof it === 'string') { var p = placeEye(); return { n: it, x: p.x, y: p.y }; }
-    return it;
-  });
-  function save() { try { localStorage.setItem('viinz-eyes', JSON.stringify(wallData)); } catch (e2) {} }
-  save();
+  function posFor(id) {
+    var h = 7; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    var left = (h & 1) === 0, a = ((h >>> 1) % 1000) / 1000, b = ((h >>> 11) % 1000) / 1000;
+    return { x: left ? 5 + a * 21 : 74 + a * 21, y: 44 + b * 36 };
+  }
+  var eyes = [], mine = [], shown = {};
+  try { mine = JSON.parse(localStorage.getItem('viinz-mine') || '[]'); } catch (e0) { mine = []; }
+  function saveMine() { try { localStorage.setItem('viinz-mine', JSON.stringify(mine.slice(-30))); } catch (e1) {} }
+  function loadLocal() {
+    var l = []; try { l = JSON.parse(localStorage.getItem('viinz-eyes') || '[]'); } catch (e2) { l = []; }
+    l = l.map(function (it) { return typeof it === 'string' ? { id: 'l' + Math.random().toString(36).slice(2, 8), n: it } : it; })
+         .filter(function (it) { return it && it.n && !isBad(it.n); });
+    l.forEach(function (it) { if (!it.id) it.id = 'l' + Math.random().toString(36).slice(2, 8); });
+    return l;
+  }
+  function saveLocal() { try { localStorage.setItem('viinz-eyes', JSON.stringify(eyes)); } catch (e3) {} }
+  var admin = '';
+  try {
+    var mt = /admin=([^&]+)/.exec(location.hash);
+    if (mt) { sessionStorage.setItem('viinz-admin', decodeURIComponent(mt[1])); history.replaceState(null, '', location.pathname); }
+    admin = sessionStorage.getItem('viinz-admin') || '';
+  } catch (e4) {}
+
   function makeEye(name, me) {
     var d = document.createElement('div'); d.className = 'weye' + (me ? ' me' : '');
     var b = document.createElement('b'), i = document.createElement('i'); b.appendChild(i);
     var s = document.createElement('span'); s.textContent = name;
     d.appendChild(b); d.appendChild(s); return d;
   }
-  function addEye(name, me) { wall.appendChild(makeEye(name, me)); }
+  function removeEye(id) {
+    if (!API || !admin) return;
+    fetch(API + '/eyes/' + encodeURIComponent(id), { method: 'DELETE', headers: { 'x-admin': admin } })
+      .then(function () { return refresh(); });
+  }
   function buildWall() {
     wall.innerHTML = '';
-    addEye('VIINZ', false);
-    wallData.forEach(function (it) { addEye(it.n, true); });
+    wall.appendChild(makeEye('VIINZ', false));
+    eyes.forEach(function (it) {
+      var d = makeEye(it.n, mine.indexOf(it.id) > -1);
+      if (admin) { d.style.cursor = 'pointer'; d.title = 'Löschen'; d.style.pointerEvents = 'auto'; d.addEventListener('click', function () { removeEye(it.id); }); }
+      wall.appendChild(d);
+    });
   }
   // Augen auf der Hauptseite
   var souls = document.getElementById('souls');
   function addSoul(it, hidden) {
+    var p = posFor(it.id);
     var w = document.createElement('div'); w.className = 'soul' + (hidden ? ' hid' : '');
-    w.style.left = it.x.toFixed(1) + '%'; w.style.top = it.y.toFixed(1) + '%';
-    w.appendChild(makeEye(it.n, true)); souls.appendChild(w); return w;
+    w.style.left = p.x.toFixed(1) + '%'; w.style.top = p.y.toFixed(1) + '%';
+    w.appendChild(makeEye(it.n, mine.indexOf(it.id) > -1)); souls.appendChild(w); shown[it.id] = w; return w;
   }
-  wallData.forEach(function (it) { addSoul(it, false); });
+  function syncSouls() {
+    var keep = {};
+    eyes.slice(-24).forEach(function (it) { keep[it.id] = true; if (!shown[it.id]) addSoul(it, false).classList.add('pop'); });
+    Object.keys(shown).forEach(function (id) { if (!keep[id]) { shown[id].remove(); delete shown[id]; } });
+  }
+  function refresh() {
+    if (!API) { eyes = loadLocal(); saveLocal(); syncSouls(); if (!sec.hidden) buildWall(); return Promise.resolve(); }
+    return fetch(API + '/eyes').then(function (r) { return r.json(); }).then(function (list) {
+      if (Array.isArray(list)) { eyes = list; syncSouls(); if (!sec.hidden) buildWall(); }
+    }).catch(function () {});
+  }
+  refresh();
+  if (API) setInterval(refresh, 60000);
+
   function openSecret() {
     sec.hidden = false; sec.classList.remove('shake'); void sec.offsetWidth; sec.classList.add('shake');
-    sec.scrollTop = 0; buildWall(); boom();
+    sec.scrollTop = 0; buildWall(); boom(); refresh();
     window.dispatchEvent(new Event('viinz-burst'));
     for (var i = 0; i < 5; i++) setTimeout(function () { window.dispatchEvent(new Event('viinz-crack')); }, i * 160);
-    var soul = wallData.length + 1;
-    typeLines(['> zugriff gewährt', '> du bist nicht allein hier', '> seele nr. ' + (1337 + soul) + ' erkannt', '> hinterlasse ein auge.']);
+    typeLines(['> zugriff gewährt', '> du bist nicht allein hier', '> ' + (eyes.length + 1) + ' augen beobachten dich', '> hinterlasse ein auge.']);
     setTimeout(function () { nickInput.focus(); }, 1200);
   }
   function closeSecret() { sec.hidden = true; typing++; }
   document.getElementById('secret-cross').addEventListener('click', openSecret);
   document.getElementById('secret-close').addEventListener('click', closeSecret);
-  document.getElementById('s-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var n = nickInput.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16);
-    if (!n) return;
-    var p = placeEye(), it = { n: n, x: p.x, y: p.y };
-    wallData.push(it); if (wallData.length > 60) wallData.shift();
-    save(); nickInput.value = '';
-    addEye(n, true);
+
+  function flyIn(it) {
     var target = addSoul(it, true);
     window.dispatchEvent(new Event('viinz-crack')); boom();
-    typeLines(['> auge geöffnet: ' + n, '> es steigt auf ...']);
-    // Auge fliegt aus der Geheimseite heraus auf die Hauptseite
+    typeLines(['> auge geöffnet: ' + it.n, '> es steigt auf ...']);
     var r = nickInput.getBoundingClientRect(), t = target.getBoundingClientRect();
-    var fly = makeEye(n, true); fly.className += ' flyeye';
+    var fly = makeEye(it.n, true); fly.className += ' flyeye';
     fly.style.left = (r.left + r.width / 2) + 'px'; fly.style.top = (r.top + r.height / 2) + 'px';
     document.body.appendChild(fly);
     requestAnimationFrame(function () { requestAnimationFrame(function () {
@@ -105,6 +139,31 @@
       closeSecret(); sec.style.opacity = ''; sec.style.transition = '';
       fly.remove(); target.classList.remove('hid'); target.classList.add('pop');
     }, 1200);
+  }
+  var busy = false;
+  document.getElementById('s-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = nickInput.value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 16);
+    if (!n || busy) return;
+    if (isBad(n)) { typeLines(['> abgelehnt.', '> dieses auge darf nicht hinein.']); return; }
+    function done(it) {
+      mine.push(it.id); saveMine(); eyes.push(it); nickInput.value = '';
+      if (!API) saveLocal();
+      wall.appendChild(makeEye(it.n, true)); flyIn(it);
+    }
+    if (!API) { done({ id: 'l' + Math.random().toString(36).slice(2, 8), n: n }); return; }
+    busy = true; typeLines(['> sende signal ...']);
+    fetch(API + '/eyes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ n: n }) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (res) {
+        busy = false;
+        if (res.s === 200 || res.s === 201) done(res.j);
+        else if (res.s === 429) typeLines(['> zu schnell.', '> versuch es in einer minute wieder.']);
+        else if (res.s === 409) typeLines(['> dieser name ist schon vergeben.']);
+        else if (res.s === 422) typeLines(['> abgelehnt.', '> dieses auge darf nicht hinein.']);
+        else typeLines(['> fehler im signal.', '> versuch es später wieder.']);
+      })
+      .catch(function () { busy = false; typeLines(['> verbindung verloren.', '> versuch es später wieder.']); });
   });
   // Augen folgen der Maus
   window.addEventListener('mousemove', function (ev) {

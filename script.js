@@ -157,12 +157,23 @@
         s.classList.add('flip');
       });
     }
-    music.play().catch(function () { muteBtn.textContent = 'Ton aus'; });
+    music.play().catch(function () {});
+  });
+  // Lautstärke-Regler (der Knopf davor schaltet stumm bzw. wieder an)
+  var volR = document.getElementById('vol-range');
+  function volIcon() { muteBtn.textContent = (music.muted || music.volume === 0) ? '×' : '♪'; }
+  volR.addEventListener('input', function () {
+    var v = volR.value / 100;
+    music.volume = v; music.muted = (v === 0);
+    if (v > 0 && music.paused && gate.classList.contains('open')) music.play().catch(function () {});
+    volIcon();
   });
   muteBtn.addEventListener('click', function () {
-    if (music.paused) { music.play(); } else { music.pause(); }
+    if (music.muted || music.volume === 0) {
+      music.muted = false; if (music.volume === 0) { music.volume = 0.5; }
+      volR.value = Math.round(music.volume * 100);
+    } else { music.muted = true; volR.value = 0; }
+    volIcon();
   });
-  music.addEventListener('play', function () { muteBtn.textContent = 'Ton an'; });
-  music.addEventListener('pause', function () { muteBtn.textContent = 'Ton aus'; });
   document.body.style.overflow = 'hidden';
 })();

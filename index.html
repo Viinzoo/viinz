@@ -28,7 +28,7 @@
 </div>
 <canvas id="cursor-fx" aria-hidden="true"></canvas>
 <audio id="music" src="32%20Minutes%20of%20Chill%20Yeat%20Songs%20%28SEAMLESS%20TRANSITIONS%29.mp3" loop preload="auto"></audio>
-<button class="mute" id="mute" type="button" aria-label="Musik an oder aus">Ton an</button>
+<div class="vol" id="vol"><button class="vol-btn" id="mute" type="button" aria-label="Ton stumm schalten">♪</button><input id="vol-range" type="range" min="0" max="100" value="70" aria-label="Lautstärke"></div>
 <div class="souls" id="souls" aria-hidden="true"></div>
 <div class="clock" id="clock" aria-hidden="true"><span id="clock-t">--:--:--</span><span id="clock-n"></span></div>
 <button class="secret-cross" id="secret-cross" type="button" aria-label="Geheimnis">†</button>
@@ -168,6 +168,7 @@
 <script src="lean.js"></script>
 <script src="features.js"></script>
 <script src="bgfx.js"></script>
+<script src="config.js"></script>
 <script src="extras.js"></script>
 </body>
 </html>

@@ -17,3 +17,4 @@ Dateien: style.css (Basis), yeat.css (Twizzy-Look), script.js (Augen, Blut, Tite
 - favicon.svg: Logo
 - bgfx.js: Hintergrund-Regen (Chrome-Hearts-Kreuze, Pillen, Zeichen), Cracks auf den Beat, Scroll-Dunkelheit
 - extras.js: Uhr + Besuchszähler, Geheimnis (Kreuz unten links oder Konami-Code) mit Riesenauge; verewigte Nickname-Augen (localStorage) erscheinen auf der Hauptseite
+- config.js: Adresse des gemeinsamen Augen-Speichers (Cloudflare Worker, Code in worker/worker.js)
